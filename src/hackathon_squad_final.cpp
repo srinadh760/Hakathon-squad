@@ -187,8 +187,8 @@ int main() {
         return 0;
     }
 
-    mt19937 rng(1337);
-
+    mt19937 rng(1337);//so it is just for creating a random number with seed 1337(which could be anything)
+                      //with a period of 2^19937-1  
     // Ordering 1: density — skill / (degree + 1)
     vector<int> byDensity(N);
     iota(byDensity.begin(), byDensity.end(), 1);
