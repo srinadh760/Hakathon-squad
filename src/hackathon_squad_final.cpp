@@ -195,31 +195,33 @@ int main() {
     sort(byDensity.begin(), byDensity.end(), [](int a, int b){
         return (double)skill[a] / (adj[a].size() + 1.0)
              > (double)skill[b] / (adj[b].size() + 1.0);
-    });
-
+    });//performs consistently well all times.
+    
     // Ordering 2: raw skill
     vector<int> bySkill(N);
     iota(bySkill.begin(), bySkill.end(), 1);
     sort(bySkill.begin(), bySkill.end(),
-         [](int a, int b){ return skill[a] > skill[b]; });
+         [](int a, int b){ return skill[a] > skill[b]; });//dominates when extreme weight varience.
 
     // Ordering 3: degree ascending (fewest conflicts first)
     vector<int> byDegree(N);
     iota(byDegree.begin(), byDegree.end(), 1);
     sort(byDegree.begin(), byDegree.end(),
          [](int a, int b){ return adj[a].size() < adj[b].size(); });
+    //when uniform weight graphs it dominates.
 
     // Ordering 4: net value — skill minus weighted neighbour penalty
     for (int u = 1; u <= N; u++) {
         double pen = 0.0, denom = (double)(adj[u].size() + 1);
         for (int v : adj[u]) pen += (double)skill[v] / denom;
         netVal[u] = (double)skill[u] - pen;
-    }
+    }//t dominates in clustered graphs where dense groups of high-value nodes exist.
     vector<int> byNetValue(N);
     iota(byNetValue.begin(), byNetValue.end(), 1);
     sort(byNetValue.begin(), byNetValue.end(),
          [](int a, int b){ return netVal[a] > netVal[b]; });
-
+//here we are only using those 4 heuristics as to  create 4 good locally optimized staring points 
+//for the simulated annealing ratehr than having largne no of mediocre starting points.
     // ── Phase 1 + 2: Greedy init + local search polish ────────────────────────
     Candidate bestCandidate;
     {
