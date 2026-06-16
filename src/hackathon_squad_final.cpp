@@ -91,7 +91,7 @@ bool lsRound(Candidate& c, mt19937& rng) {
     shuffle(mem.begin(), mem.end(), rng);
 
     for (int u : mem) {
-        if (!c.inSet[u]) continue;
+        if (!c.inSet[u]) continue;//redundant
 
         vector<int> fr;
         for (int v : adj[u])
