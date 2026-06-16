@@ -248,9 +248,9 @@ int main() {
     curSkill = 0;
     for (int u = 1; u <= N; u++) {
         if (inSet[u]) {
-            curSkill += skill[u];
-            for (int v : adj[u]) conflicts[v]++;
-        }
+            curSkill += skill[u];           //these lines are just to stop the state drift
+            for (int v : adj[u]) conflicts[v]++;//which just means the possibility of error due to  
+        }//the vast possible structures of graphs which could have brough any edge cases.
     }
     if (curSkill > bestSkill) {
         bestSkill = curSkill;
