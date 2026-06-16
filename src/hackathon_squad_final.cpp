@@ -39,7 +39,7 @@ inline void saRemove(int u) {
 
 struct Candidate {
     vector<bool> inSet;
-    vector<int>  conf;
+    vector<int>  conf;//no of members in the inset who conflicts with u
     ll           score = 0;
 
     Candidate() : inSet(N + 1, false), conf(N + 1, 0), score(0) {}
@@ -77,9 +77,9 @@ bool lsRound(Candidate& c, mt19937& rng) {
     // Fill pass
     vector<int> fn;
     fn.reserve(N);
-    for (int u = 1; u <= N; u++)
+    for (int u = 1; u <= N; ++u)
         if (c.free(u)) fn.push_back(u);
-    shuffle(fn.begin(), fn.end(), rng);
+    shuffle(fn.begin(), fn.end(), rng);//takes o(n) time.
     for (int u : fn)
         if (c.free(u)) { c.add(u); improved = true; }
 
@@ -188,7 +188,8 @@ int main() {
     }
 
     mt19937 rng(1337);//so it is just for creating a random number with seed 1337(which could be anything)
-                      //with a period of 2^19937-1  
+                      //with a period of 2^19937-1 ,a random_shuffle() function is not used because
+                      //it relies on rand fuction which can only generate numbers upto 32767.  
     // Ordering 1: density — skill / (degree + 1)
     vector<int> byDensity(N);
     iota(byDensity.begin(), byDensity.end(), 1);
