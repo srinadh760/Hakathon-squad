@@ -44,8 +44,8 @@ struct Candidate {
 
     Candidate() : inSet(N + 1, false), conf(N + 1, 0), score(0) {}
 
-    Candidate(const vector<bool>& is, const vector<int>& co, ll sc)
-        : inSet(is), conf(co), score(sc) {}
+    Candidate(const vector<bool>& is, const vector<int>& co, ll sc)//memeber initializer list: this type of syntax lets us by pass the defualt constructor 
+            : inSet(is), conf(co), score(sc) {}                     //where as in normal syntax we will call the defualtly call the defualt 1st then go inside the{} bracket.
 
     void add(int u) {
         inSet[u]  = true;
